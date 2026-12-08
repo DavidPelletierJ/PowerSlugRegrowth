@@ -14,6 +14,8 @@ Slugs in areas you aren't near grow back when you get close to them. Once their 
 
 ## Settings (Mods menu)
 
+Open **Mods** in the main menu or the pause menu and pick **Power Slug Regrowth**.
+
 | Setting | Range | Default | What it does |
 |---|---|---|---|
 | **Regrowth time (minutes)** | 1 – 600 | 60 | Minutes of play time before a collected slug grows back. |
