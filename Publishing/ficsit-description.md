@@ -34,6 +34,7 @@ Slugs in areas you aren't near grow back when you get close to them. Once their 
 
 ## Changelog
 
+- **1.0.1:** The regrowth time can now be changed from the pause menu too, not only from the main menu.
 - **1.0.0:** First release.
 
 Found a bug or have an idea? Leave a comment on this page.

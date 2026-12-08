@@ -3,6 +3,7 @@
 #include "PowerSlugRegrowthModule.h"
 #include "Configuration/Properties/ConfigPropertySection.h"
 #include "Configuration/Properties/WidgetExtension/CP_Integer.h"
+#include "Configuration/Properties/WidgetExtension/CP_Section.h"
 
 #define LOCTEXT_NAMESPACE "PowerSlugRegrowth"
 
@@ -50,6 +51,13 @@ void UPSRGameInstanceModule::BuildConfiguration()
 
 	UConfigPropertySection* Root = NewObject<UConfigPropertySection>(Config,
 		SectionClass ? SectionClass : UConfigPropertySection::StaticClass(), TEXT("RootSection"));
+	// SML's classes default to one wide row that can only be edited from the main menu. We want a list that also works
+	// from the pause menu (the setting is read again on every check).
+	Root->bRequiresWorldReload = false;
+	if (UCP_Section* Section = Cast<UCP_Section>(Root))
+	{
+		Section->WidgetType = ECP_SectionWidgetType::CPS_Vertical;
+	}
 
 	UConfigPropertyInteger* Minutes = NewObject<UConfigPropertyInteger>(Root,
 		IntegerClass ? IntegerClass : UConfigPropertyInteger::StaticClass(), TEXT("RegrowthTimeMinutes"));
@@ -57,6 +65,7 @@ void UPSRGameInstanceModule::BuildConfiguration()
 	Minutes->Tooltip = LOCTEXT("RegrowthTimeTooltip",
 		"Minutes of play time before a collected power slug grows back where it was.\n"
 		"Changes apply right away, also to slugs that are already growing back.");
+	Minutes->bRequiresWorldReload = false;
 	Minutes->DefaultValue = 60;
 	Minutes->Value = 60;
 	if (UCP_Integer* Slider = Cast<UCP_Integer>(Minutes))
