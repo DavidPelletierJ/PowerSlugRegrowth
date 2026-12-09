@@ -32,10 +32,11 @@ Open **Mods** in the main menu or the pause menu and pick **Power Slug Regrowth*
 ## Multiplayer and servers
 
 - Regrowth timers run on the **host**. Other players see slugs disappear and grow back.
-- Multiplayer and dedicated servers haven't been tested yet.
+- Works in multiplayer and on **Windows dedicated servers**. Linux servers aren't supported yet.
 
 ## Changelog
 
+- **1.1.0:** Multiplayer and Windows dedicated servers. Players who join now always see slugs disappear and grow back.
 - **1.0.1:** The regrowth time can now be changed from the pause menu too, not only from the main menu.
 - **1.0.0:** First release.
 

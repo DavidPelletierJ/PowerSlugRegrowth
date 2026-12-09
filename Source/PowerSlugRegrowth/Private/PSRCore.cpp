@@ -112,6 +112,11 @@ void FPSRCore::SetCollectedLook(AFGItemPickup* Pickup, bool bCollected)
 	}
 	Pickup->SetActorHiddenInGame(bCollected);
 	Pickup->SetActorEnableCollision(!bCollected);
+	if (!bCollected)
+	{
+		// A player who joined only hears that the slug is back: redraw it here, as the host does when it refills it.
+		Pickup->UpdateVisuals();
+	}
 	TInlineComponentArray<UActorComponent*> Components(Pickup);
 	for (UActorComponent* Component : Components)
 	{
@@ -250,6 +255,13 @@ void FPSRCore::InstallHooks()
 		if (!IsValid(Self) || !IsPowerSlug(Self) || !Self->IsPickedUp())
 		{
 			return;
+		}
+		if (Self->HasAuthority())
+		{
+			// The game normally deletes a collected slug, so it never tells players it's empty. We keep it, so wake it
+			// up on the network: players who joined must hear it was collected, or they never see it grow back.
+			Self->FlushNetDormancy();
+			Self->ForceNetUpdate();
 		}
 		SetCollectedLook(Self, true);
 		UWorld* World = Self->GetWorld();

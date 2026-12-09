@@ -96,6 +96,8 @@ void APSRSubsystem::RunPass()
 		{
 			if (FPSRCore::IsPowerSlug(*It))
 			{
+				// Collecting must never remove it on this machine either, or it couldn't grow back here.
+				FPSRCore::KeepOnPickup(*It);
 				FPSRCore::SetCollectedLook(*It, It->IsPickedUp());
 			}
 		}
