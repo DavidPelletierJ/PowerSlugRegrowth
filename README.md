@@ -16,3 +16,9 @@ Power slugs you collect grow back where they were, after a time you choose.
 
 - Removing the mod later: slugs that were collected while the mod was installed stay in the save as empty pickups.
 - Works in multiplayer and on Windows dedicated servers. Regrowth timers run on the host.
+
+## Changelog
+
+- **1.1.0:** Multiplayer and Windows dedicated servers. Players who join now always see slugs disappear and grow back.
+- **1.0.1:** The regrowth time can now be changed from the pause menu too, not only from the main menu.
+- **1.0.0:** First release.
